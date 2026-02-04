@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: subops_db
+    restart: always
+    environment:
+      POSTGRES_USER: subops
+      POSTGRES_PASSWORD: subops_pw
+      POSTGRES_DB: subops
+    ports:
+      - "5432:5432"
+    volumes:
+      - subops_pgdata:/var/lib/postgresql/data
+
+volumes:
+  subops_pgdata:
